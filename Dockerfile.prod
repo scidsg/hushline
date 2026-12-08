@@ -1,5 +1,6 @@
 # vim: set syntax=dockerfile :
-FROM node:20.19.5-alpine3.22 AS webpack
+# Static assets are architecture-independent; avoid running Node under QEMU.
+FROM --platform=$BUILDPLATFORM node:20.19.5-alpine3.22 AS webpack
 
 WORKDIR /src
 
