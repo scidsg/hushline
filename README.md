@@ -5,6 +5,7 @@
 Hosted service: <https://tips.hushline.app>  
 Start here: <https://hushline.app/library/docs/getting-started/start-here/>
 
+[![Post-Quantum Readiness for tips with compatible hybrid OpenPGP keys](https://img.shields.io/badge/Post--Quantum%20Readiness-hybrid%20OpenPGP%20tips-blue)](docs/POST-QUANTUM-OPENPGP.md)
 [![WebAuthn Integrated Validation](https://github.com/scidsg/hushline/actions/workflows/webauthn-validation.yml/badge.svg)](https://github.com/scidsg/hushline/actions/workflows/webauthn-validation.yml)
 [![Accessibility](https://github.com/scidsg/hushline/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/scidsg/hushline/actions/workflows/lighthouse.yml)
 [![Performance](https://github.com/scidsg/hushline/actions/workflows/lighthouse-performance.yml/badge.svg)](https://github.com/scidsg/hushline/actions/workflows/lighthouse-performance.yml)
