@@ -25,6 +25,9 @@ jobs:
           REFRESH_ARGS="--summary-output /tmp/securedrop-refresh.md"
           make refresh-securedrop-listings REFRESH_SECUREDROP_ARGS="$REFRESH_ARGS"
 
+      - name: Format refreshed directory data
+        run: docker compose run --rm --no-deps app prettier --ignore-path /dev/null --write hushline/data/securedrop_directory_instances.json
+
       - name: Read refresh summary
         id: summary
         shell: bash
