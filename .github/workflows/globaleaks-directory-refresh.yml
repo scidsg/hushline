@@ -27,6 +27,9 @@ jobs:
           REFRESH_ARGS="--summary-output /tmp/globaleaks-refresh.md"
           make refresh-globaleaks-listings REFRESH_GLOBALEAKS_ARGS="$REFRESH_ARGS"
 
+      - name: Format refreshed directory data
+        run: docker compose run --rm --no-deps app prettier --ignore-path /dev/null --write hushline/data/globaleaks_instances.json
+
       - name: Read refresh summary
         id: summary
         shell: bash

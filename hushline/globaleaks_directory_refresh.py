@@ -33,6 +33,8 @@ _DISCOVERY_EXCLUDED_HOSTS = {
     "community.globaleaks.org",
     "github.com",
     "www.github.com",
+    "bsky.app",
+    "localizationlab.weblate.cloud",
     "transifex.com",
     "www.transifex.com",
     "torproject.org",
