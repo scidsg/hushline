@@ -213,7 +213,6 @@ class NotificationRecipientForm(FlaskForm):
         "Recipient Public PGP Key",
         validators=[OptionalField(), Length(max=100000)],
     )
-    recipient_enabled = BooleanField("Recipient Enabled", default=True)
     submit = SubmitField("Save Recipient", name="save_notification_recipient", widget=Button())
     delete_submit = SubmitField(
         "Delete Recipient",

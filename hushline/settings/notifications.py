@@ -88,6 +88,8 @@ def _enabled_recipients_support_content(user: User) -> bool:
 def _validate_recipient_form(
     user: User,
     form: NotificationRecipientForm,
+    *,
+    enabled: bool,
 ) -> bool:
     pgp_key = (form.recipient_pgp_key.data or "").strip()
     if pgp_key and not is_valid_pgp_key(pgp_key):
@@ -98,7 +100,7 @@ def _validate_recipient_form(
             "PGP key cannot be used for encryption. Please provide a key with an encryption subkey."
         )
         return False
-    if user.email_include_message_content and form.recipient_enabled.data and not pgp_key:
+    if user.email_include_message_content and enabled and not pgp_key:
         form.recipient_pgp_key.errors.append(
             "An encryptable PGP key is required for enabled recipients when email content "
             "is included."
@@ -112,7 +114,8 @@ def _save_recipient(
     form: NotificationRecipientForm,
     recipient: NotificationRecipient | None = None,
 ) -> Response | None:
-    if not form.validate() or not _validate_recipient_form(user, form):
+    enabled = recipient is None or recipient.enabled
+    if not form.validate() or not _validate_recipient_form(user, form, enabled=enabled):
         return None
 
     if recipient is None:
@@ -122,12 +125,9 @@ def _save_recipient(
             position=user.next_notification_recipient_position,
         )
         db.session.add(recipient)
-        recipient.enabled = bool(form.recipient_enabled.data)
 
     recipient.email = (form.recipient_email.data or "").strip()
     recipient.pgp_key = (form.recipient_pgp_key.data or "").strip() or None
-    if recipient is not None and form.recipient_enabled.name in request.form:
-        recipient.enabled = bool(form.recipient_enabled.data)
 
     _normalize_recipient_positions(user)
     _normalize_notification_state(user)
@@ -230,13 +230,12 @@ def _build_recipient_form(
     if request.method == "POST" and use_request_data:
         return NotificationRecipientForm()
 
-    data: dict[str, object] = {"recipient_enabled": True}
+    data: dict[str, object] = {}
     if recipient is not None:
         data.update(
             {
                 "recipient_email": recipient.email,
                 "recipient_pgp_key": recipient.pgp_key,
-                "recipient_enabled": recipient.enabled,
             }
         )
     return NotificationRecipientForm(data=data)

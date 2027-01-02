@@ -33,6 +33,7 @@ from hushline.model import (
     WebAuthnCredential,
 )
 from hushline.password_hasher import PINNED_WERKZEUG_SCRYPT_METHOD
+from hushline.routes.common import send_email_to_user_recipients
 from hushline.settings import (
     ChangePasswordForm,
     ChangeUsernameForm,
@@ -970,6 +971,129 @@ def test_add_pgp_key_proton_redirects_to_encryption(
 
 
 @pytest.mark.usefixtures("_authenticated_user")
+@patch("hushline.settings.proton.requests.get")
+def test_proton_import_prepares_delivery_with_one_toggle(
+    lookup: MagicMock, app: Flask, client: FlaskClient, user: User
+) -> None:
+    with open("tests/test_pgp_key.txt") as file:
+        key = file.read().strip()
+    lookup.return_value = MagicMock(status_code=200, text=key)
+    email = "alerts@proton.me"
+    for address in (email.upper(), email):
+        result = client.post(
+            url_for("settings.update_pgp_key_proton"),
+            data={"email": address},
+            follow_redirects=True,
+        )
+        assert result.status_code == 200
+        assert "turn on Tip Notifications" in result.text
+        assert "script-src 'self';" in result.headers["Content-Security-Policy"]
+
+    db.session.refresh(user)
+    assert len(user.notification_recipients) == 1
+    assert user.email == email
+    assert user.pgp_key == key
+    assert not user.enable_email_notifications
+    assert not user.email_include_message_content
+    page = client.get(url_for("settings.notifications"))
+    assert email in page.text
+    assert "script-src 'self';" in page.headers["Content-Security-Policy"]
+
+    app.config.update(
+        SMTP_USERNAME="test",
+        SMTP_SERVER="smtp.example.com",
+        SMTP_PORT=587,
+        SMTP_PASSWORD=uuid4().hex,
+        NOTIFICATIONS_ADDRESS="test@example.com",
+        SMTP_ENCRYPTION="StartTLS",
+    )
+    with patch("hushline.routes.common.send_email") as send:
+        send_email_to_user_recipients(user, "test", "generic")
+        send.assert_not_called()
+        response = client.post(
+            url_for("settings.notifications"),
+            data={"toggle_notifications": "", "enable_email_notifications": "y"},
+            follow_redirects=True,
+        )
+        assert response.status_code == 200
+        assert email in response.text
+        db.session.refresh(user)
+        assert user.enable_email_notifications
+        assert not user.email_include_message_content
+        assert [r.pgp_key for r in user.enabled_notification_recipients] == [key]
+        send_email_to_user_recipients(user, "test", "generic")
+        send.assert_called_once_with(email, "test", "generic", ANY, ANY)
+        client.post(url_for("settings.notifications"), data={"toggle_notifications": ""})
+        db.session.refresh(user)
+        send_email_to_user_recipients(user, "test", "generic")
+        assert send.call_count == 1
+
+
+@pytest.mark.usefixtures("_authenticated_user")
+@pytest.mark.parametrize("matching", [True, False])
+def test_proton_import_existing_recipient(client: FlaskClient, user: User, matching: bool) -> None:
+    address = "existing@proton.me"
+    user.email = address
+    recipient = user.primary_notification_recipient
+    assert recipient is not None
+    recipient.enabled = False
+    recipient.pgp_key = "separate-key"
+    db.session.commit()
+    with patch("hushline.settings.proton.lookup_proton_pgp_key", return_value=("new-key", None)):
+        client.post(
+            url_for("settings.update_pgp_key_proton"),
+            data={"email": address if matching else "other@proton.me"},
+        )
+    db.session.refresh(user)
+    assert not user.enable_email_notifications
+    assert len(user.notification_recipients) == 1
+    assert recipient.email == address
+    assert recipient.enabled is matching
+    assert recipient.pgp_key == ("new-key" if matching else "separate-key")
+
+
+@pytest.mark.usefixtures("_authenticated_user")
+def test_proton_import_enables_only_matching_address_when_alerts_are_on(
+    client: FlaskClient, user: User
+) -> None:
+    user.set_business_tier()
+    user.enable_email_notifications = True
+    user.email = "other@example.com"
+    user.pgp_key = "original-key"
+    primary = user.primary_notification_recipient
+    assert primary is not None
+    primary.enabled = False
+    db.session.commit()
+    with patch("hushline.settings.proton.lookup_proton_pgp_key", return_value=("proton-key", None)):
+        for _ in range(2):
+            response = client.post(
+                url_for("settings.update_pgp_key_proton"),
+                data={"email": "alerts@proton.me"},
+                follow_redirects=True,
+            )
+            assert "Tip notifications are on for this Proton address." in response.text
+            db.session.refresh(user)
+            assert user.enable_email_notifications
+            assert len(user.notification_recipients) == 2
+            assert [r.email for r in user.enabled_notification_recipients] == ["alerts@proton.me"]
+            assert user.enabled_notification_recipients[0].pgp_key == "proton-key"
+            assert primary.pgp_key == "original-key"
+            assert not primary.enabled
+            user.notification_recipients[1].enabled = False
+            db.session.commit()
+
+
+@pytest.mark.usefixtures("_authenticated_user")
+def test_failed_proton_lookup_does_not_prepare_delivery(client: FlaskClient, user: User) -> None:
+    with patch("hushline.settings.proton.lookup_proton_pgp_key", return_value=(None, "Failed")):
+        client.post(url_for("settings.update_pgp_key_proton"), data={"email": "test@proton.me"})
+    db.session.refresh(user)
+    assert not user.notification_recipients
+    assert not user.enable_email_notifications
+    assert user.pgp_key is None
+
+
+@pytest.mark.usefixtures("_authenticated_user")
 def test_add_pgp_key_proton_invalid_form_redirects_index(client: FlaskClient) -> None:
     response = client.post(url_for("settings.update_pgp_key_proton"), data={"email": ""})
     assert response.status_code == 302
@@ -1126,12 +1250,13 @@ def test_add_notification_recipient(client: FlaskClient, user: User) -> None:
     with open("tests/test_pgp_key.txt") as file:
         pgp_key = file.read().strip()
 
+    user.enable_email_notifications = True
+    db.session.commit()
     response = client.post(
         url_for("settings.new_notification_recipient"),
         data={
             "recipient_email": "primary@example.com",
             "recipient_pgp_key": pgp_key,
-            "recipient_enabled": "y",
             "save_notification_recipient": "",
         },
         follow_redirects=True,
@@ -1140,6 +1265,7 @@ def test_add_notification_recipient(client: FlaskClient, user: User) -> None:
     assert response.status_code == 200
     assert "Notification recipient updated successfully." in response.text
     db.session.refresh(user)
+    assert user.enable_email_notifications
     assert len(user.notification_recipients) == 1
     assert user.notification_recipients[0].email == "primary@example.com"
     assert user.notification_recipients[0].pgp_key == pgp_key
@@ -1223,8 +1349,9 @@ def test_new_notification_recipient_page_renders_proton_lookup(
     assert "Search Proton" in response.text
     soup = BeautifulSoup(response.text, "html.parser")
     page_text = soup.get_text(" ", strip=True)
-    assert "Recipient Enabled" in page_text
-    assert page_text.index("Recipient Enabled") < page_text.index("Proton Key Import")
+    assert "New recipients are enabled automatically" in page_text
+    assert not soup.select("[name=recipient_enabled]")
+    assert "script-src 'self';" in response.headers["Content-Security-Policy"]
 
 
 @pytest.mark.usefixtures("_authenticated_user")

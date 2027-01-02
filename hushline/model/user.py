@@ -307,14 +307,18 @@ class User(Model):
     @pgp_key.setter
     def pgp_key(self, value: str | None) -> None:
         old_key = self._decrypt_encrypted_field("User.pgp_key", self._pgp_key)
-        if value is None:
-            self._pgp_key = None
-        else:
-            self._pgp_key = self._encrypt_encrypted_field("User.pgp_key", value)
+        self.set_account_pgp_key(value)
 
         recipient = self.primary_notification_recipient
         if recipient is not None and recipient.pgp_key in {None, old_key}:
             recipient.pgp_key = value
+
+    def set_account_pgp_key(self, value: str | None) -> None:
+        """Store the account key without changing a different recipient's key."""
+        if value is None:
+            self._pgp_key = None
+        else:
+            self._pgp_key = self._encrypt_encrypted_field("User.pgp_key", value)
 
     @property
     def is_free_tier(self) -> bool:
