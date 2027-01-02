@@ -31,6 +31,9 @@ jobs:
             REFRESH_PUBLIC_RECORD_CORRECTION_SUMMARY_OUTPUT="$REFRESH_REPORT_DIR/pr-refresh.md" \
             REFRESH_PUBLIC_RECORD_CORRECTION_REPORT_JSON_OUTPUT="$REFRESH_REPORT_DIR/pr-refresh.json"
 
+      - name: Format refreshed directory data
+        run: docker compose run --rm --no-deps app prettier --ignore-path /dev/null --write hushline/data/public_record_law_firms.json
+
       - name: Upload refresh report artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

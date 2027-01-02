@@ -228,18 +228,6 @@
     "source_url": "https://virginialawyer.vsb.org/articles/professional-notices?article_id=5100257&i=859839"
   },
   {
-    "id": "seed-gerard-v-mantese",
-    "slug": "public-record~gerard-v-mantese",
-    "name": "Gerard V. Mantese",
-    "website": "https://manteselaw.com/",
-    "description": "Whistleblower attorney listing sourced from State Bar of Michigan public directory.",
-    "city": "Southfield",
-    "state": "MI",
-    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
-    "source_label": "State Bar of Michigan public directory",
-    "source_url": "https://connect.michbar.org/laborlaw/home/council/section-members/-in-directory/directorysearchresults/?UserKey=7af6ed96-c3cf-4f2d-b5f6-8effee281468"
-  },
-  {
     "id": "seed-georgianna-quinn-tutwiler",
     "slug": "public-record~georgianna-quinn-tutwiler",
     "name": "Georgianna Quinn Tutwiler",
@@ -252,16 +240,16 @@
     "source_url": "https://www.inbar.org/members/?id=30400364"
   },
   {
-    "id": "seed-heather-m-burns",
-    "slug": "public-record~heather-m-burns",
-    "name": "Heather M. Burns",
-    "website": "https://www.uptonhatfield.com/",
-    "description": "Whistleblower attorney listing sourced from a New Hampshire Bar Association CLE speaker profile.",
-    "city": "Concord",
-    "state": "NH",
-    "practice_tags": ["Employment", "Investigations", "Litigation"],
-    "source_label": "New Hampshire Bar Association CLE speaker profile",
-    "source_url": "https://member.nhbar.org/calendar/event/34th-annual-labor-and-employment-law-update"
+    "id": "seed-gerard-v-mantese",
+    "slug": "public-record~gerard-v-mantese",
+    "name": "Gerard V. Mantese",
+    "website": "https://manteselaw.com/",
+    "description": "Whistleblower attorney listing sourced from State Bar of Michigan public directory.",
+    "city": "Southfield",
+    "state": "MI",
+    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
+    "source_label": "State Bar of Michigan public directory",
+    "source_url": "https://connect.michbar.org/laborlaw/home/council/section-members/-in-directory/directorysearchresults/?UserKey=7af6ed96-c3cf-4f2d-b5f6-8effee281468"
   },
   {
     "id": "seed-heidi-a-guttau",
@@ -288,18 +276,6 @@
     "source_url": "https://bbopublic.massbbo.org/web/f/SJC_WellBeing_Cmte_Report.pdf"
   },
   {
-    "id": "seed-jeffrey-farley-keller",
-    "slug": "public-record~jeffrey-farley-keller",
-    "name": "Jeffrey Farley Keller",
-    "website": "https://www.kellergrover.com/",
-    "description": "Whistleblower attorney listing sourced from State Bar of California attorney records.",
-    "city": "San Francisco",
-    "state": "CA",
-    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
-    "source_label": "State Bar of California attorney profile",
-    "source_url": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/148005"
-  },
-  {
     "id": "seed-j-hagood-tighe",
     "slug": "public-record~j-hagood-tighe",
     "name": "J. Hagood Tighe",
@@ -312,6 +288,18 @@
     "source_url": "https://www.scbar.org/for-lawyers/networking/sections/employment-and-labor-law-section/"
   },
   {
+    "id": "seed-jeffrey-farley-keller",
+    "slug": "public-record~jeffrey-farley-keller",
+    "name": "Jeffrey Farley Keller",
+    "website": "https://www.kellergrover.com/",
+    "description": "Whistleblower attorney listing sourced from State Bar of California attorney records.",
+    "city": "San Francisco",
+    "state": "CA",
+    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
+    "source_label": "State Bar of California attorney profile",
+    "source_url": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/148005"
+  },
+  {
     "id": "seed-jennifer-s-mirus",
     "slug": "public-record~jennifer-s-mirus",
     "name": "Jennifer S. Mirus",
@@ -322,18 +310,6 @@
     "practice_tags": ["Employment", "Investigations", "Litigation"],
     "source_label": "State Bar of Wisconsin public directory",
     "source_url": "https://www.wisbar.org/NewsPublications/WisconsinLawyer/WisconsinLawyerPDFs/97/01/20_24.pdf"
-  },
-  {
-    "id": "seed-jeremy-s-grant",
-    "slug": "public-record~jeremy-s-grant",
-    "name": "Jeremy S. Grant",
-    "website": "https://www.drm.com/team/jeremy-grant/",
-    "description": "Whistleblower attorney listing sourced from Vermont Bar Association public directory.",
-    "city": "Burlington",
-    "state": "VT",
-    "practice_tags": ["Employment", "Investigations", "Litigation"],
-    "source_label": "Vermont Bar Association public directory",
-    "source_url": "https://www.vtbar.org/2025-annual-meeting-in-review/"
   },
   {
     "id": "seed-jerina-d-phillips",
@@ -432,6 +408,18 @@
     "source_url": "https://www.tbpr.org/attorneys/016287"
   },
   {
+    "id": "seed-kristin-l-pawlik",
+    "slug": "public-record~kristin-l-pawlik",
+    "name": "Kristin L. Pawlik",
+    "website": "https://www.arkattorneys.com/",
+    "description": "Whistleblower attorney listing sourced from Arkansas Bar Association public directory.",
+    "city": "Fayetteville",
+    "state": "AR",
+    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
+    "source_label": "Arkansas Bar Association public directory",
+    "source_url": "https://www.arkbar.com/?pg=board-of-trustees"
+  },
+  {
     "id": "seed-landon-j-ascheman",
     "slug": "public-record~landon-j-ascheman",
     "name": "Landon J. Ascheman",
@@ -454,18 +442,6 @@
     "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
     "source_label": "Utah Courts public legal directory",
     "source_url": "https://www.utcourts.gov/en/about/administration/committees/ethics-advisory-committee.html"
-  },
-  {
-    "id": "seed-kristin-l-pawlik",
-    "slug": "public-record~kristin-l-pawlik",
-    "name": "Kristin L. Pawlik",
-    "website": "https://www.arkattorneys.com/",
-    "description": "Whistleblower attorney listing sourced from Arkansas Bar Association public directory.",
-    "city": "Fayetteville",
-    "state": "AR",
-    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
-    "source_label": "Arkansas Bar Association public directory",
-    "source_url": "https://www.arkbar.com/?pg=board-of-trustees"
   },
   {
     "id": "seed-marc-james-ayers",
@@ -528,30 +504,6 @@
     "source_url": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/271380"
   },
   {
-    "id": "seed-nathan-c-severson",
-    "slug": "public-record~nathan-c-severson",
-    "name": "Nathan C. Severson",
-    "website": "https://www.swlattorneys.com/",
-    "description": "Whistleblower attorney listing sourced from the North Dakota Court System attorney directory.",
-    "city": "Fargo",
-    "state": "ND",
-    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
-    "source_label": "North Dakota Court System attorney directory",
-    "source_url": "https://www.ndcourts.gov/lawyers/06402"
-  },
-  {
-    "id": "seed-patrick-g-goetzinger",
-    "slug": "public-record~patrick-g-goetzinger",
-    "name": "Patrick G. Goetzinger",
-    "website": "https://gpna.com/professionals/patrick-g-goetzinger",
-    "description": "Whistleblower attorney listing sourced from State Bar of South Dakota public directory.",
-    "city": "Rapid City",
-    "state": "SD",
-    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
-    "source_label": "State Bar of South Dakota public directory",
-    "source_url": "https://www.statebarofsouthdakota.com/project-rural-practice/"
-  },
-  {
     "id": "seed-michael-f-brady",
     "slug": "public-record~michael-f-brady",
     "name": "Michael F. Brady",
@@ -574,6 +526,30 @@
     "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
     "source_label": "Tennessee Board of Professional Responsibility attorney records",
     "source_url": "https://www.tbpr.org/attorneys/039797"
+  },
+  {
+    "id": "seed-nathan-c-severson",
+    "slug": "public-record~nathan-c-severson",
+    "name": "Nathan C. Severson",
+    "website": "https://www.swlattorneys.com/",
+    "description": "Whistleblower attorney listing sourced from the North Dakota Court System attorney directory.",
+    "city": "Fargo",
+    "state": "ND",
+    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
+    "source_label": "North Dakota Court System attorney directory",
+    "source_url": "https://www.ndcourts.gov/lawyers/06402"
+  },
+  {
+    "id": "seed-patrick-g-goetzinger",
+    "slug": "public-record~patrick-g-goetzinger",
+    "name": "Patrick G. Goetzinger",
+    "website": "https://gpna.com/professionals/patrick-g-goetzinger",
+    "description": "Whistleblower attorney listing sourced from State Bar of South Dakota public directory.",
+    "city": "Rapid City",
+    "state": "SD",
+    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
+    "source_label": "State Bar of South Dakota public directory",
+    "source_url": "https://www.statebarofsouthdakota.com/project-rural-practice/"
   },
   {
     "id": "seed-rachael-ga-yue-jung",
@@ -600,6 +576,18 @@
     "source_url": "https://community.cobar.org/profile/contributions/contributions-achievements?UserKey=330f70ad-afc9-44f0-b8b1-6b55108bc275"
   },
   {
+    "id": "seed-richard-l-abbott",
+    "slug": "public-record~richard-l-abbott",
+    "name": "Richard L. Abbott",
+    "website": "https://richabbottlawfirm.com/",
+    "description": "Whistleblower attorney listing sourced from a Delaware Courts published opinion.",
+    "city": "Hockessin",
+    "state": "DE",
+    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
+    "source_label": "Delaware Courts published opinion",
+    "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=342050"
+  },
+  {
     "id": "seed-robert-aram-jigarjian",
     "slug": "public-record~robert-aram-jigarjian",
     "name": "Robert Aram Jigarjian",
@@ -622,18 +610,6 @@
     "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
     "source_label": "State Bar of California attorney profile",
     "source_url": "https://apps.calbar.ca.gov/attorney/Licensee/Detail/238491"
-  },
-  {
-    "id": "seed-richard-l-abbott",
-    "slug": "public-record~richard-l-abbott",
-    "name": "Richard L. Abbott",
-    "website": "https://richabbottlawfirm.com/",
-    "description": "Whistleblower attorney listing sourced from a Delaware Courts published opinion.",
-    "city": "Hockessin",
-    "state": "DE",
-    "practice_tags": ["Whistleblowing", "Investigations", "Litigation"],
-    "source_label": "Delaware Courts published opinion",
-    "source_url": "https://courts.delaware.gov/Opinions/Download.aspx?id=342050"
   },
   {
     "id": "seed-roxanne-barton-conlin",
@@ -720,18 +696,6 @@
     "source_url": "https://www.montanabar.org/About-Us/Sections-and-Committees"
   },
   {
-    "id": "seed-todd-h-stanton",
-    "slug": "public-record~todd-h-stanton",
-    "name": "Todd H. Stanton",
-    "website": "https://stantonlawllc.com/",
-    "description": "Whistleblower attorney listing sourced from a State Bar of Georgia speaker profile.",
-    "city": "Atlanta",
-    "state": "GA",
-    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
-    "source_label": "State Bar of Georgia speaker profile",
-    "source_url": "https://icle.gabar.org/speaker/todd-stanton-1261014"
-  },
-  {
     "id": "seed-todd-bailess",
     "slug": "public-record~todd-bailess",
     "name": "Todd Bailess",
@@ -742,6 +706,18 @@
     "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
     "source_label": "West Virginia State Bar public directory",
     "source_url": "https://wvbar.org/wp-content/uploads/2024/04/24-25-Active-List-UPDATED.pdf"
+  },
+  {
+    "id": "seed-todd-h-stanton",
+    "slug": "public-record~todd-h-stanton",
+    "name": "Todd H. Stanton",
+    "website": "https://stantonlawllc.com/",
+    "description": "Whistleblower attorney listing sourced from a State Bar of Georgia speaker profile.",
+    "city": "Atlanta",
+    "state": "GA",
+    "practice_tags": ["Whistleblowing", "Employment", "Litigation"],
+    "source_label": "State Bar of Georgia speaker profile",
+    "source_url": "https://icle.gabar.org/speaker/todd-stanton-1261014"
   },
   {
     "id": "seed-trudy-hanson-fouser",

@@ -8,10 +8,10 @@ This artifact tracks the active U.S. implementation roadmap and the policy-only 
 - Keep only listings with strict, per-record official source URLs.
 - Remove listings when the official record can no longer be verified.
 
-## Current Baseline (March 10, 2026)
+## Current Baseline (2027-01-01)
 
-- Active strict listings: `58`
-- States with strict listings: `AK`, `AL`, `AR`, `AZ`, `CA`, `CO`, `CT`, `DE`, `GA`, `IA`, `ID`, `IL`, `IN`, `KS`, `MA`, `MD`, `ME`, `MI`, `MN`, `MO`, `MS`, `MT`, `NC`, `ND`, `NE`, `NH`, `NJ`, `NM`, `OH`, `RI`, `SC`, `SD`, `TN`, `TX`, `UT`, `WA`
+- Active strict listings: `61`
+- States with strict listings: `AK`, `AL`, `AR`, `AZ`, `CA`, `CO`, `CT`, `DE`, `GA`, `IA`, `ID`, `IL`, `IN`, `KS`, `MA`, `MD`, `ME`, `MI`, `MN`, `MO`, `MS`, `MT`, `NC`, `ND`, `NE`, `NJ`, `NM`, `OH`, `RI`, `SC`, `SD`, `TN`, `TX`, `UT`, `VA`, `WA`, `WI`, `WV`, `WY`
 - Other U.S. rows were removed because they only pointed to generic directory pages (not the exact record URL).
 
 ## Strict Provenance Rules
@@ -25,7 +25,7 @@ This artifact tracks the active U.S. implementation roadmap and the policy-only 
 ## State Adapter Strategy
 
 - Discovery/additions must come from explicit state adapters only.
-- All 50 states now have explicit adapter entries in discovery code.
+- Explicit state adapter entries in discovery code: 50 / 50.
 - Each adapter must:
   - query the official state authority source
   - resolve an exact per-record URL
