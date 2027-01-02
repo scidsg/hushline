@@ -5,6 +5,9 @@
 
   <p>Get notified when a new tip comes in. Optionally include the encrypted message content.</p>
 
+  {% if not user.enable_email_notifications and user.enabled_notification_recipients|length == 1 %}
+    <p>Turn on Tip Notifications to receive alerts at <strong>{{ user.enabled_notification_recipients[0].email }}</strong>.</p>
+  {% endif %}
   <form method="POST" class="formBody auto-submit">
     {{ toggle_notifications_form.hidden_tag() }}
     <div class="checkbox-group toggle-ui">

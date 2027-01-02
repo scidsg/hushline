@@ -64,21 +64,6 @@
     </div>
   {% endif %}
 
-  {% if recipient is none %}
-    <form method="POST" class="formBody">
-      {{ recipient_form.hidden_tag() }}
-      <div class="checkbox-group toggle-ui recipient-enabled-toggle">
-        {{ recipient_form.recipient_enabled() }}
-        <label for="{{ recipient_form.recipient_enabled.id }}" class="toggle-label">
-          {{ recipient_form.recipient_enabled.label }}
-          <div class="toggle">
-            <div class="toggle__ball"></div>
-          </div>
-        </label>
-      </div>
-    </form>
-  {% endif %}
-
   <h3>Proton Key Import</h3>
   <p>Do you use Proton Mail? We can automatically retrieve this recipient's PGP key from Proton's key server.</p>
   <form method="POST" class="formBody">
@@ -115,6 +100,9 @@
       <span class="error">{{ error }}</span>
     {% endfor %}
 
+    {% if recipient is none %}
+      <p>New recipients are enabled automatically. You can pause delivery to this address after saving.</p>
+    {% endif %}
     {{ recipient_form.submit(value=submit_label) }}
   </form>
 

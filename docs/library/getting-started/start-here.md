@@ -25,6 +25,12 @@ This is the shortest path to a usable Hush Line account. In practice, most peopl
 - A plan for notifications: web inbox only, email notice only, or email delivery with encrypted content
 - A distribution plan: public directory listing, direct profile link, or both
 
+## Get tip alerts in Proton Mail
+
+In **Settings → Encryption**, import your Proton key. Hush Line saves that address and key together. Open **Settings → Notifications**, check the address and turn on **Tip Notifications**. You don't need to add or enable the recipient again.
+
+Importing a key leaves your choice about including message content unchanged. If alerts are already on, delivery to the imported address starts immediately. Other recipients keep their settings. If your account has no room for a new address, manage existing recipients in **Notifications**.
+
 ## Related docs
 
 - [Your Inbox](../using-your-tip-line/your-inbox.md)
