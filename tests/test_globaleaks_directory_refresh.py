@@ -194,6 +194,8 @@ def test_extract_discovery_links_filters_excluded_duplicate_and_non_candidate_ho
             <a href="/relative">Relative</a>
             <a href="https://www.globaleaks.org/usecases/anti-corruption/">Source</a>
             <a href="https://github.com/globaleaks/globaleaks">GitHub</a>
+            <a href="https://bsky.app/profile/globaleaks.org">Bluesky</a>
+            <a href="https://localizationlab.weblate.cloud/projects/globaleaks/">Translate</a>
             <a href="https://plain.example.org/about">Plain</a>
             <a href="https://tip.example.org/submit">Tip Desk</a>
             <a href="https://tip.example.org/other">Tip Desk Duplicate</a>
